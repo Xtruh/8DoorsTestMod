@@ -13,9 +13,9 @@ public class Plugin : BaseUnityPlugin
         "Attack", "Jump Attack", "Activate Skill", "Rolling", "Dash", "Wall Hold", "Double Jump",
         "Use Item", "Change Player", "Swim", "Carry Object", "Super Jump", "Wall Super Dash", "Break Wall", "AidOn"};
 
-    private readonly string[] locationList = { "Ch1_1", "Ch1_2", "Ch1_3", "Ch1_4", "Ch1_5", "Ch1_6", "Ch1_7", "Ch1_8", "Ch1_9",
-        "Ch1_10", "Ch1_11", "Ch1_12", "IERO", "RunnerRoom1", "RunnerRoom2", "RunnerRoom3", "IEROBack", "Ch2_1", "Ch2_2", "Ch2_3",
-        "Ch2_4", "Ch2_5", "Ch2_6", "Ch2_7", "Ch2_8", "Ch2_9", "Ch2_10", "Ch2_12", "Ch2_13", "Ch3_1", "Ch3_2", "Ch3_3", "Ch3_4",
+    private readonly string[] locationList = { "OpeningScene", "Opening_1", "Opening_2", "Opening_3", "Ch1_1", "Ch1_2", "Ch1_3", 
+        "Ch1_4", "Ch1_5", "Ch1_6", "Ch1_7", "Ch1_8", "Ch1_9", "Ch1_10", "Ch1_11", "Ch1_12", "IERO", "RunnerRoom1", "RunnerRoom2", 
+        "RunnerRoom3", "IEROBack", "Ch2_1", "Ch2_2", "Ch2_3", "Ch2_4", "Ch2_5", "Ch2_6", "Ch2_7", "Ch2_8", "Ch2_9", "Ch2_10", "Ch2_12", "Ch2_13", "Ch3_1", "Ch3_2", "Ch3_3", "Ch3_4",
         "Ch3_5", "Ch3_6", "Ch3_7", "Ch3_8", "Ch3_9", "Ch3_10", "Ch3_11", "Ch3_12", "Ch3_13", "Ch3_14", "Ch3_15", "Ch3_16", "Ch3_17",
         "Ch3_18", "Ch3_19", "Ch3_20", "Ch4_1", "Ch4_2", "Ch4_3", "Ch4_4", "Ch4_5", "Ch4_6", "Ch4_7", "Ch4_8", "Ch4_9", "Ch4_10",
         "Ch4_11", "Ch4_12", "Ch4_13", "Ch4_14", "Ch4_15", "Ch4_16", "Ch4_17", "Ch4_18", "Ch4_19", "Ch4_20", "Ch5_1", "Ch5_2",
@@ -24,7 +24,8 @@ public class Plugin : BaseUnityPlugin
         "Ch6_11", "Ch6_12", "Ch6_13", "Ch6_14", "Ch6_15", "Ch6_16", "Ch6_17", "Ch6_18", "Ch6_19", "Ch6_20", "Ch7_1", "Ch7_2",
         "Ch7_3", "Ch7_4", "Ch7_5", "Ch7_6", "Ch7_7", "Ch7_8", "Ch7_9", "Ch7_10", "Ch7_11", "Ch7_12", "Ch7_13", "Ch7_14", "Ch7_15",
         "Ch7_16", "Ch7_17", "Ch8_1", "Ch8_2", "Ch8_3", "Ch8_4", "Ch8_5", "Ch8_6", "Ch8_7", "Ch8_8", "Ch8_9", "Ch8_10", "Ch8_11", 
-        "Ch8_12", "Ch8_13", "Ch8_14", "Ch8_15", "Ch8_16", "Ch8_17", "Ch9_1", "OxyRoomEscape", "OxyRoom", "Ch9_2"};
+        "Ch8_12", "Ch8_13", "Ch8_14", "Ch8_15", "Ch8_16", "Ch8_17", "Ch9_1", "OxyRoomEscape", "OxyRoom", "Ch9_2", "ArcadeRoom", "Reincarnation Center",
+        "CircuitBreaker", "Court", "Barracks", "Container House" };
 
     private int selectedWeapon = 0;
     private int selectedAbility = 0;

@@ -13,6 +13,8 @@ public class Plugin : BaseUnityPlugin
         "Attack", "Jump Attack", "Activate Skill", "Rolling", "Dash", "Wall Hold", "Double Jump",
         "Use Item", "Change Player", "Swim", "Carry Object", "Super Jump", "Wall Super Dash", "Break Wall", "AidOn"};
 
+    private readonly string[] helperList = { "UnlimitedHP", "UnlimitedMP" };
+
     private readonly string[] locationList = { "OpeningScene", "Opening_1", "Opening_2", "Opening_3", "Ch1_1", "Ch1_2", "Ch1_3", 
         "Ch1_4", "Ch1_5", "Ch1_6", "Ch1_7", "Ch1_8", "Ch1_9", "Ch1_10", "Ch1_11", "Ch1_12", "IERO", "RunnerRoom1", "RunnerRoom2", 
         "RunnerRoom3", "IEROBack", "Ch2_1", "Ch2_2", "Ch2_3", "Ch2_4", "Ch2_5", "Ch2_6", "Ch2_7", "Ch2_8", "Ch2_9", "Ch2_10", "Ch2_12", "Ch2_13", "Ch3_1", "Ch3_2", "Ch3_3", "Ch3_4",
@@ -29,12 +31,16 @@ public class Plugin : BaseUnityPlugin
 
     private int selectedWeapon = 0;
     private int selectedAbility = 0;
+    private int selectedHelper = 0;
     private int selectedLocation = 0;
 
     private Vector2 scrollPos = Vector2.zero;
 
     internal static new ManualLogSource Logger;
     private bool showMenu = false;
+
+    public static bool isGodModeActive = false;
+    public static bool isUnlimitedMPActive = false;
 
     private Rect WindowRect = new Rect(20, 20, 350, 450);
 
@@ -49,6 +55,29 @@ public class Plugin : BaseUnityPlugin
         if (Input.GetKeyDown(KeyCode.F1))
         {
             showMenu = !showMenu;
+        }
+
+        // Check our static bools
+        if (isGodModeActive)
+        {
+            // Find the player instance
+            var player = FindObjectOfType<PlayerStatus>();
+
+            // If the player exists and their HP isn't at Max, fill it
+            if (player != null && player.GetCurrentHP() < player.GetMaxHP())
+            {
+                player.SetCurrentHP(player.GetMaxHP());
+                // This also triggers SetCurrentHPUI() internally based on your first snippet
+            }
+        }
+
+        if (isUnlimitedMPActive)
+        {
+            var player = FindObjectOfType<PlayerStatus>();
+            if (player != null && player.GetCurrentMP() < player.GetMaxMP())
+            {
+                player.SetCurrentMP(player.GetMaxMP());
+            }
         }
     }
 
@@ -116,6 +145,34 @@ public class Plugin : BaseUnityPlugin
         {
             Logger.LogInfo("[MOD] Resetting all Abilities...");
             ResetAbilities();
+        }
+
+        GUILayout.Space(20);
+
+        // --------------------------
+        // Helpers
+        // --------------------------
+        GUILayout.Label("Helpers", GUI.skin.box);
+
+        selectedHelper = GUILayout.SelectionGrid(
+            selectedHelper,
+            helperList,
+            1,
+            GUILayout.Width(280)
+        );
+
+        if (GUILayout.Button("Togle On", GUILayout.Width(250)))
+        {
+            string helper = helperList[selectedHelper];
+            Logger.LogInfo($"[MOD]  Togeling on: {helper}");
+            TogleHelperOn(helper);
+        }
+
+        if (GUILayout.Button("Togle Off", GUILayout.Width(250)))
+        {
+            string helper = helperList[selectedHelper];
+            Logger.LogInfo($"[MOD]  Togeling off: {helper}");
+            TogleHelperOff(helper);
         }
 
         GUILayout.Space(20);
@@ -244,6 +301,32 @@ public class Plugin : BaseUnityPlugin
         status.SetAbility(abilityId, true);
 
         Logger.LogInfo($"[MOD] Successfully gave weapon '{abilityName}' (ID {abilityId})");
+    }
+
+    void TogleHelperOn(string helper)
+    {
+        if (helper == "UnlimitedHP")
+        {
+            isGodModeActive = true;
+        }
+
+        if (helper == "UnlimitedMP")
+        {
+            isUnlimitedMPActive = true;
+        }
+    }
+
+    void TogleHelperOff(string helper)
+    {
+        if (helper == "UnlimitedHP")
+        {
+            isGodModeActive = false;
+        }
+
+        if (helper == "UnlimitedMP")
+        {
+            isUnlimitedMPActive = false;
+        }
     }
 
     private void TeleportTo(string location)
